@@ -1,0 +1,2 @@
+# Newest cryptography with a prebuilt x86_64 macOS wheel; later ones need Rust and OpenSSL headers.
+cryptography<=48.0.1

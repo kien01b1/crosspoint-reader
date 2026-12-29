@@ -693,3 +693,12 @@ STR_TAPS_AND_GESTURES: "Chạm và cử chỉ"
 STR_PAGE_TURN_LONG_PRESS: "Nhấn giữ để lật trang"
 
 STR_POWER_DOUBLE_CLICK: "Nhấn đúp"
+
+STR_THEME_KIIKO: "Kiikoread"
+STR_KIIKO_HOME: "Trang chủ"
+STR_KIIKO_SHELF: "Giá sách"
+STR_KIIKO_NEW_BOOK: "Sách mới"
+STR_KIIKO_EMPTY_HINT: "Mở một cuốn từ giá sách"
+STR_KIIKO_SORT: "Sắp xếp theo"
+STR_KIIKO_LIST_VIEW: "Danh sách và tìm kiếm"
+STR_KIIKO_MENU: "Menu"

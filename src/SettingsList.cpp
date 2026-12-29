@@ -49,7 +49,9 @@ void forEachBaseSetting(SettingVisitor visit, void* context) {
                          {StrId::STR_PAGES_1, StrId::STR_PAGES_5, StrId::STR_PAGES_10, StrId::STR_PAGES_15,
                           StrId::STR_PAGES_30, StrId::STR_NEVER},
                          "refreshFrequency", StrId::STR_CAT_DISPLAY));
-  emit(SettingInfo::Enum(StrId::STR_UI_THEME, &CrossPointSettings::uiTheme, homeThemeValues(), "uiTheme",
+  // Own key: an SD card used with stock CrossPoint keeps that firmware's "uiTheme",
+  // whose numbering differs from KIIKO onwards.
+  emit(SettingInfo::Enum(StrId::STR_UI_THEME, &CrossPointSettings::uiTheme, homeThemeValues(), "kiikoUiTheme",
                          StrId::STR_CAT_DISPLAY));
   if (!BoardConfig::hasTouch()) {
     auto fadingFix = SettingInfo::Toggle(StrId::STR_SUNLIGHT_FADING_FIX, &CrossPointSettings::fadingFix, "fadingFix",
@@ -231,6 +233,12 @@ void forEachBaseSetting(SettingVisitor visit, void* context) {
       StrId::STR_OPDS_FILENAME_FORMAT, &CrossPointSettings::opdsFilenameFormat,
       {StrId::STR_FMT_AUTHOR_TITLE, StrId::STR_FMT_TITLE_AUTHOR, StrId::STR_FMT_TITLE, StrId::STR_FMT_SERVER_FILENAME},
       "opdsFilenameFormat"));
+
+  // Chosen from the shelf's own menu; no category, so Settings leaves it out.
+  emit(SettingInfo::Enum(StrId::STR_KIIKO_SORT, &CrossPointSettings::kiikoShelfSort,
+                         {StrId::STR_LIBRARY_TAB_RECENT, StrId::STR_LIBRARY_TAB_TITLE, StrId::STR_LIBRARY_TAB_AUTHOR},
+                         "kiikoShelfSort")
+           .withWebHidden());
 
   // Frontlight quick-panel state: the swipe panel owns it on the device, and
   // its category is a web group only, so the device Settings screen leaves it out.

@@ -18,6 +18,7 @@
 #include "components/themes/lyra/Lyra3CoversTheme.h"
 #include "components/themes/lyra/LyraTheme.h"
 #include "components/themes/roundedraff/RoundedRaffTheme.h"
+#include "kiiko/KiikoTheme.h"
 
 UITheme UITheme::instance;
 
@@ -57,6 +58,17 @@ void UITheme::setTheme(CrossPointSettings::UI_THEME type) {
       currentTheme = std::move(theme);
       currentMetrics = &LyraMetrics::values;
       LOG_DBG("UI", "Using Lyra theme");
+      break;
+    }
+    case CrossPointSettings::UI_THEME::KIIKO: {
+      auto theme = makeUniqueNoThrow<KiikoTheme>();
+      if (!theme) {
+        LOG_ERR("UI", "OOM: Kiiko theme");
+        return;
+      }
+      currentTheme = std::move(theme);
+      currentMetrics = &KiikoMetrics::values;
+      LOG_DBG("UI", "Using Kiiko theme");
       break;
     }
     case CrossPointSettings::UI_THEME::ROUNDEDRAFF:

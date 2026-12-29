@@ -693,3 +693,12 @@ STR_TAPS_AND_GESTURES: "Taps and gestures"
 STR_PAGE_TURN_LONG_PRESS: "Page turn long press"
 
 STR_POWER_DOUBLE_CLICK: "Double click"
+
+STR_THEME_KIIKO: "Kiikoread"
+STR_KIIKO_HOME: "Home"
+STR_KIIKO_SHELF: "Shelf"
+STR_KIIKO_NEW_BOOK: "New on the shelf"
+STR_KIIKO_EMPTY_HINT: "Open a book from the shelf"
+STR_KIIKO_SORT: "Sort by"
+STR_KIIKO_LIST_VIEW: "List and search"
+STR_KIIKO_MENU: "Menu"

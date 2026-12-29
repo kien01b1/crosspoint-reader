@@ -35,6 +35,9 @@
 #include "util/BmpViewerActivity.h"
 #include "util/FrontlightPanelActivity.h"
 #include "util/FullScreenMessageActivity.h"
+#include "kiiko/KiikoHomeActivity.h"
+#include "kiiko/KiikoSettingsActivity.h"
+#include "kiiko/KiikoShelfActivity.h"
 
 static portMUX_TYPE activityManagerSpinlock = portMUX_INITIALIZER_UNLOCKED;
 
@@ -308,6 +311,10 @@ void ActivityManager::goToUsbDrive() {
 }
 
 void ActivityManager::goToSettings(const SettingsSection openSection) {
+  if (kiiko::active()) {
+    replaceActivity(std::make_unique<KiikoSettingsActivity>(renderer, mappedInput, openSection));
+    return;
+  }
   replaceActivity(std::make_unique<SettingsListActivity>(renderer, mappedInput, openSection));
 }
 
@@ -316,6 +323,15 @@ void ActivityManager::goToFileBrowser(std::string path) {
 }
 
 void ActivityManager::goToLibrary() {
+  if (kiiko::active()) {
+    auto shelf = makeUniqueNoThrow<KiikoShelfActivity>(renderer, mappedInput);
+    if (!shelf) {
+      LOG_ERR("ACT", "OOM: shelf activity");
+      return;
+    }
+    replaceActivity(std::move(shelf));
+    return;
+  }
   auto activity = makeUniqueNoThrow<LibraryListActivity>(renderer, mappedInput);
   if (!activity) {
     LOG_ERR("ACT", "OOM: library activity");
@@ -392,6 +408,10 @@ void ActivityManager::goHome(HomeMenuItem initialMenuItem, bool cleanInitialRefr
   // EEGO A4: after a gray reader page, a fast refresh leaves the page ghosting
   // in Home's dithered areas.
   if (BoardConfig::isEegoA4() && isReaderActivity()) cleanInitialRefresh = true;
+  if (kiiko::active()) {
+    replaceActivity(std::make_unique<KiikoHomeActivity>(renderer, mappedInput, initialMenuItem, cleanInitialRefresh));
+    return;
+  }
   replaceActivity(std::make_unique<HomeActivity>(renderer, mappedInput, initialMenuItem, cleanInitialRefresh));
 }
 void ActivityManager::goToCrashReport() { replaceActivity(std::make_unique<CrashActivity>(renderer, mappedInput)); }
